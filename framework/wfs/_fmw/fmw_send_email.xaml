@@ -169,7 +169,7 @@
       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence sap2010:Annotation.AnnotationText="*** DESCRIPTION ***&#xA;- Send email depending the server type&#xA;- _strRecipientsColumn default options:  system_exception, business_exception, execution_report. You can add more email types columns in the _recipients.xlsx file&#xA;- Email server type options: smtp ; app-scope-office365 ; int-service-office365 ; int-service-gmail&#xA;- _intMaxTimeToSendEmail: in seconds&#xA;&#xA;*** META ***&#xA;Created on:    2021-06-24 ; vicente.diaz&#xA;Modified on:  2022-11-14 ; vicente.diaz&#xA;Modified on:  2023-11-09 ; vicente.diaz ; added exception attachments zip&#xA;Modified on:  2023-12-26 ; vicente.diaz ; added exception attachments max size&#xA;Modified on:  2024-12-09 ; vicente.diaz ; added integration service options ; change limit attachments to 25MB ; small fixes" DisplayName="fmw_send_email" sap:VirtualizedContainerService.HintSize="1250,9438" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="*** DESCRIPTION ***&#xA;- Send email depending the server type&#xA;- _strRecipientsColumn default options:  system_exception, business_exception, execution_report. You can add more email types columns in the _recipients.xlsx file&#xA;- Email server type options: smtp ; app-scope-office365 ; int-service-office365 ; int-service-gmail&#xA;- _intMaxTimeToSendEmail: in seconds&#xA;&#xA;*** META ***&#xA;Created on:    2021-06-24 ; vicente.diaz&#xA;Modified on:  2022-11-14 ; vicente.diaz&#xA;Modified on:  2023-11-09 ; vicente.diaz ; added exception attachments zip&#xA;Modified on:  2023-12-26 ; vicente.diaz ; added exception attachments max size&#xA;Modified on:  2024-12-09 ; vicente.diaz ; added integration service options ; change limit attachments to 25MB ; small fixes" DisplayName="fmw_send_email" sap:VirtualizedContainerService.HintSize="1446,8487" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="strEmailUser" />
       <Variable x:TypeArguments="sd:DataTable" Name="dtaRecipients" />
@@ -200,7 +200,7 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <If Condition="[_dicConfig is Nothing]" DisplayName="if_test_wf_assign_test_args" sap:VirtualizedContainerService.HintSize="1178,959" sap2010:WorkflowViewState.IdRef="If_10">
+    <If Condition="[_dicConfig is Nothing]" DisplayName="if_test_wf_assign_test_args" sap:VirtualizedContainerService.HintSize="1210,937" sap2010:WorkflowViewState.IdRef="If_10">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -208,14 +208,14 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <If.Then>
-        <Sequence DisplayName="assign_test_arguments" sap:VirtualizedContainerService.HintSize="513,732" sap2010:WorkflowViewState.IdRef="Sequence_35">
+        <Sequence DisplayName="assign_test_arguments" sap:VirtualizedContainerService.HintSize="513,678" sap2010:WorkflowViewState.IdRef="Sequence_35">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               <x:Boolean x:Key="IsPinned">False</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="log_using_test_arguments" sap:VirtualizedContainerService.HintSize="479,84" sap2010:WorkflowViewState.IdRef="LogMessage_15" Level="Warn" Message="[&quot;USING TEST ARGUMENTS!&quot;]">
+          <ui:LogMessage DisplayName="log_using_test_arguments" sap:VirtualizedContainerService.HintSize="479,57" sap2010:WorkflowViewState.IdRef="LogMessage_15" Level="Warn" Message="[&quot;USING TEST ARGUMENTS!&quot;]">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -223,7 +223,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:LogMessage>
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="inv_utils_read_config_dict.xaml" sap:VirtualizedContainerService.HintSize="479,84" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="wfs\_fmw\utils_read_config_dict.xaml">
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="inv_utils_read_config_dict.xaml" sap:VirtualizedContainerService.HintSize="479,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" Level="{x:Null}" LogEntry="{x:Null}" LogExit="{x:Null}" Timeout="{x:Null}" UnSafe="False" WorkflowFileName="wfs\_fmw\utils_read_config_dict.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="_dicConfiguration">[_dicConfig]</OutArgument>
               <InArgument x:TypeArguments="x:String" x:Key="_strConfigFile">configuration.xlsx</InArgument>
@@ -447,7 +447,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:LogMessage>
-    <Sequence DisplayName="get_recipients" sap:VirtualizedContainerService.HintSize="1178,2684" sap2010:WorkflowViewState.IdRef="Sequence_36">
+    <Sequence DisplayName="get_recipients" sap:VirtualizedContainerService.HintSize="1210,2825" sap2010:WorkflowViewState.IdRef="Sequence_36">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -484,7 +484,7 @@
           </scg:List>
         </ui:MultipleAssign.AssignOperations>
       </ui:MultipleAssign>
-      <If Condition="[not String.IsNullOrEmpty(strRecipientsFile)]" DisplayName="if_recipients_file_exist" sap:VirtualizedContainerService.HintSize="515,1657" sap2010:WorkflowViewState.IdRef="If_2">
+      <If Condition="[not String.IsNullOrEmpty(strRecipientsFile)]" DisplayName="if_recipients_file_exist" sap:VirtualizedContainerService.HintSize="547,1798" sap2010:WorkflowViewState.IdRef="If_2">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -492,7 +492,7 @@
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
         <If.Then>
-          <Sequence DisplayName="get_recipients_from_file" sap:VirtualizedContainerService.HintSize="513,1430" sap2010:WorkflowViewState.IdRef="Sequence_13">
+          <Sequence DisplayName="get_recipients_from_file" sap:VirtualizedContainerService.HintSize="513,1539" sap2010:WorkflowViewState.IdRef="Sequence_13">
             <Sequence.Variables>
               <Variable x:TypeArguments="s:String[]" Name="arrToRecipientsFile" />
               <Variable x:TypeArguments="s:String[]" Name="arrCcRecipientsFile" />
@@ -506,10 +506,13 @@
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:ReadRange WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[dtaRecipients]" DisplayName="read_recipients" sap:VirtualizedContainerService.HintSize="479,120" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="base" WorkbookPath="[strRecipientsFile]">
+            <ui:ReadRange AddHeaders="True" DataTable="[dtaRecipients]" DisplayName="read_recipients" sap:VirtualizedContainerService.HintSize="479,120" sap2010:WorkflowViewState.IdRef="ReadRange_1" Password="{x:Null}" SheetName="base" WorkbookPath="[strRecipientsFile]" WorkbookPathResource="{x:Null}">
               <ui:ReadRange.Range>
                 <InArgument x:TypeArguments="x:String">
-                  <Literal x:TypeArguments="x:String" Value="" />
+                  <Literal x:TypeArguments="x:String">
+                    <Literal.Result>
+                      <OutArgument x:TypeArguments="x:String" />
+                    </Literal.Result></Literal>
                 </InArgument>
               </ui:ReadRange.Range>
               <sap:WorkflowViewStateService.ViewState>
@@ -519,13 +522,13 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:ReadRange>
-            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtaRecipients]" DisplayName="fe_email_format_env_col" sap:VirtualizedContainerService.HintSize="479,247" sap2010:WorkflowViewState.IdRef="ForEachRow_3">
+            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtaRecipients]" DisplayName="fe_email_format_env_col" sap:VirtualizedContainerService.HintSize="479,221" sap2010:WorkflowViewState.IdRef="ForEachRow_3" MaxIterations="{x:Null}" Values="{x:Null}">
               <ui:ForEachRow.Body>
                 <ActivityAction x:TypeArguments="sd:DataRow">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="sd:DataRow" Name="row" />
                   </ActivityAction.Argument>
-                  <Sequence DisplayName="fe_email_format_env_col" sap:VirtualizedContainerService.HintSize="416,67" sap2010:WorkflowViewState.IdRef="Sequence_33">
+                  <Sequence DisplayName="fe_email_format_env_col" sap:VirtualizedContainerService.HintSize="416,25" sap2010:WorkflowViewState.IdRef="Sequence_33">
                     <Sequence.Variables>
                       <Variable x:TypeArguments="x:Int32" Name="intEnvLevel" />
                     </Sequence.Variables>
@@ -561,15 +564,26 @@
                 </ActivityAction>
               </ui:ForEachRow.Body>
             </ui:ForEachRow>
-            <ui:SortDataTable ColumnIndex="{x:Null}" DataColumn="{x:Null}" sap2010:Annotation.AnnotationText="Column = environment&#xA;Order     = Ascending &#xA;" ColumnName="environment" DataTable="[dtaRecipients]" DisplayName="sort_recipients_by_env" sap:VirtualizedContainerService.HintSize="479,141" sap2010:WorkflowViewState.IdRef="SortDataTable_1" Order="Ascending" OutputDataTable="[dtaRecipients]" SortOrder="Ascending">
-              <sap:WorkflowViewStateService.ViewState>
-                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-                </scg:Dictionary>
-              </sap:WorkflowViewStateService.ViewState>
-            </ui:SortDataTable>
+            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="479,276" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+              <ui:CommentOut.Body>
+                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,165" sap2010:WorkflowViewState.IdRef="Sequence_62">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:SortDataTable sap2010:Annotation.AnnotationText="Column = environment&#xA;Order     = Ascending &#xA;" ColumnIndex="{x:Null}" ColumnName="environment" DataColumn="{x:Null}" DataTable="[dtaRecipients]" DisplayName="sort_recipients_by_env" sap:VirtualizedContainerService.HintSize="382,105" sap2010:WorkflowViewState.IdRef="SortDataTable_1" Order="Ascending" OutputDataTable="[dtaRecipients]" SortOrder="Ascending">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:SortDataTable>
+                </Sequence>
+              </ui:CommentOut.Body>
+            </ui:CommentOut>
             <ui:MultipleAssign DisplayName="filter_active_recipients_by_email_type" sap:VirtualizedContainerService.HintSize="479,179" sap2010:WorkflowViewState.IdRef="MultipleAssign_17">
               <ui:MultipleAssign.AssignOperations>
                 <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
@@ -695,7 +709,7 @@
           </Sequence>
         </If.Then>
         <If.Else>
-          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="513,89" sap2010:WorkflowViewState.IdRef="Sequence_50">
+          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_50">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -704,7 +718,7 @@
           </Sequence>
         </If.Else>
       </If>
-      <ui:MultipleAssign sap2010:Annotation.AnnotationText="if _boolSendToClients = False -&gt; Only emails with @sisuadigital.com" DisplayName="filter_client_emails" sap:VirtualizedContainerService.HintSize="515,241" sap2010:WorkflowViewState.IdRef="MultipleAssign_28">
+      <ui:MultipleAssign sap2010:Annotation.AnnotationText="if _boolSendToClients = False -&gt; Only emails with @sisuadigital.com" DisplayName="filter_client_emails" sap:VirtualizedContainerService.HintSize="547,241" sap2010:WorkflowViewState.IdRef="MultipleAssign_28">
         <ui:MultipleAssign.AssignOperations>
           <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
             <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_85">
@@ -802,14 +816,14 @@
         </sap:WorkflowViewStateService.ViewState>
       </ui:LogMessage>
     </Sequence>
-    <Sequence DisplayName="build_email_body" sap:VirtualizedContainerService.HintSize="1178,600" sap2010:WorkflowViewState.IdRef="Sequence_41">
+    <Sequence DisplayName="build_email_body" sap:VirtualizedContainerService.HintSize="1210,600" sap2010:WorkflowViewState.IdRef="Sequence_41">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <ui:ReadTextFile File="{x:Null}" Content="[strEmailBody]" DisplayName="read_template_wrapper" Encoding="utf-8" FileName="[_strEmailWrapperFile]" sap:VirtualizedContainerService.HintSize="479,112" sap2010:WorkflowViewState.IdRef="ReadTextFile_2">
+      <ui:ReadTextFile Content="[strEmailBody]" ContinueOnError="{x:Null}" DisplayName="read_template_wrapper" Encoding="utf-8" File="{x:Null}" FileName="[_strEmailWrapperFile]" sap:VirtualizedContainerService.HintSize="479,112" sap2010:WorkflowViewState.IdRef="ReadTextFile_2" Result="{x:Null}">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -817,7 +831,7 @@
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
       </ui:ReadTextFile>
-      <ui:ReadTextFile File="{x:Null}" Content="[strBodyMsg]" DisplayName="read_body_file" Encoding="utf-8" FileName="[_strBodyMsgFile]" sap:VirtualizedContainerService.HintSize="479,112" sap2010:WorkflowViewState.IdRef="ReadTextFile_1">
+      <ui:ReadTextFile Content="[strBodyMsg]" ContinueOnError="{x:Null}" DisplayName="read_body_file" Encoding="utf-8" File="{x:Null}" FileName="[_strBodyMsgFile]" sap:VirtualizedContainerService.HintSize="479,112" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" Result="{x:Null}">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -856,7 +870,7 @@
         </Assign.Value>
       </Assign>
     </Sequence>
-    <Sequence DisplayName="format_attachments" sap:VirtualizedContainerService.HintSize="1178,1406" sap2010:WorkflowViewState.IdRef="Sequence_42">
+    <Sequence DisplayName="format_attachments" sap:VirtualizedContainerService.HintSize="1210,1406" sap2010:WorkflowViewState.IdRef="Sequence_42">
       <Sequence.Variables>
         <Variable x:TypeArguments="x:String" Name="strExceptionsAttachment" />
         <Variable x:TypeArguments="s:String[]" Name="arrExceptionFiles" />
@@ -972,7 +986,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:LogMessage>
-            <uascw:CompressFiles CompressedFileInfo="{x:Null}" CompressedResource="{x:Null}" Password="{x:Null}" ResourcesToArchive="{x:Null}" SecurePassword="{x:Null}" AllowDuplicateContentNames="False" CodePage="Default" CompressedFileName="[strExceptionsAttachment]" CompressionLevel="Normal" DisplayName="compress_zip_exception_folders" EncryptionAlgorithm="Classic" sap:VirtualizedContainerService.HintSize="479,247" sap2010:WorkflowViewState.IdRef="CompressFiles_1" OverrideExistingFile="True">
+            <uascw:CompressFiles AllowDuplicateContentNames="False" CodePage="Default" CompressedFileInfo="{x:Null}" CompressedFileName="[strExceptionsAttachment]" CompressedResource="{x:Null}" CompressionLevel="Normal" DisplayName="compress_zip_exception_folders" EncryptionAlgorithm="Classic" sap:VirtualizedContainerService.HintSize="479,247" sap2010:WorkflowViewState.IdRef="CompressFiles_1" OverrideExistingFile="True" Password="{x:Null}" ResourcesToArchive="{x:Null}" SecurePassword="{x:Null}">
               <uascw:CompressFiles.ContentToArchive>
                 <scg:List x:TypeArguments="InArgument(x:String)" Capacity="4">
                   <InArgument x:TypeArguments="x:String">[String.Join("|", arrFilesToZip)]</InArgument>
@@ -1006,7 +1020,7 @@
         </If.Else>
       </If>
     </Sequence>
-    <ui:LogMessage DisplayName="log_num_attachments" sap:VirtualizedContainerService.HintSize="1178,84" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Attachments files: &quot; + _arrAttachmentsFiles.Length.ToString]">
+    <ui:LogMessage DisplayName="log_num_attachments" sap:VirtualizedContainerService.HintSize="1210,57" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Attachments files: &quot; + _arrAttachmentsFiles.Length.ToString]">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -1014,7 +1028,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:LogMessage>
-    <Sequence DisplayName="send_email" sap:VirtualizedContainerService.HintSize="1178,2793" sap2010:WorkflowViewState.IdRef="Sequence_49">
+    <Sequence DisplayName="send_email" sap:VirtualizedContainerService.HintSize="1210,1750" sap2010:WorkflowViewState.IdRef="Sequence_49">
       <Sequence.Variables>
         <Variable x:TypeArguments="x:Boolean" Name="boolSentEmail" />
       </Sequence.Variables>
@@ -1024,7 +1038,7 @@
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <ui:MultipleAssign DisplayName="assign_sent_email_init" sap:VirtualizedContainerService.HintSize="1144,148" sap2010:WorkflowViewState.IdRef="MultipleAssign_15">
+      <ui:MultipleAssign DisplayName="assign_sent_email_init" sap:VirtualizedContainerService.HintSize="1176,148" sap2010:WorkflowViewState.IdRef="MultipleAssign_15">
         <ui:MultipleAssign.AssignOperations>
           <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
             <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_43">
@@ -1038,8 +1052,8 @@
           </scg:List>
         </ui:MultipleAssign.AssignOperations>
       </ui:MultipleAssign>
-      <Parallel DisplayName="parallel_send_email_and_timeout_timer" sap:VirtualizedContainerService.HintSize="1144,2478" sap2010:WorkflowViewState.IdRef="Parallel_1">
-        <Sequence DisplayName="send_email" sap:VirtualizedContainerService.HintSize="560,2399" sap2010:WorkflowViewState.IdRef="Sequence_29">
+      <Parallel DisplayName="parallel_send_email_and_timeout_timer" sap:VirtualizedContainerService.HintSize="1176,1435" sap2010:WorkflowViewState.IdRef="Parallel_1">
+        <Sequence DisplayName="send_email" sap:VirtualizedContainerService.HintSize="592,1356" sap2010:WorkflowViewState.IdRef="Sequence_29">
           <Sequence.Variables>
             <Variable x:TypeArguments="ss:SecureString" Name="sstrEmailPassword" />
           </Sequence.Variables>
@@ -1049,15 +1063,15 @@
               <x:Boolean x:Key="IsPinned">False</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <If Condition="[{&quot;smtp&quot;, &quot;app-scope-office365&quot;}.contains(strEmailServerType)]" DisplayName="if_email_type_need_creds_get_orch_creds" sap:VirtualizedContainerService.HintSize="486,369" sap2010:WorkflowViewState.IdRef="If_18">
+          <If Condition="[{&quot;smtp&quot;, &quot;app-scope-office365&quot;}.contains(strEmailServerType)]" DisplayName="if_email_type_need_creds_get_orch_creds" sap:VirtualizedContainerService.HintSize="518,303" sap2010:WorkflowViewState.IdRef="If_18">
             <If.Then>
-              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="484,150" sap2010:WorkflowViewState.IdRef="Sequence_60">
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="484,108" sap2010:WorkflowViewState.IdRef="Sequence_60">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Sequence DisplayName="get_credentials" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_59">
+                <Sequence DisplayName="get_credentials" sap:VirtualizedContainerService.HintSize="450,48" sap2010:WorkflowViewState.IdRef="Sequence_59">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -1072,7 +1086,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </ui:LogMessage>
-                  <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="[strEmailCreds]" CacheStrategy="None" DisplayName="get_orch_credential_email" sap:VirtualizedContainerService.HintSize="418,202" sap2010:WorkflowViewState.IdRef="GetRobotCredential_2" Password="[sstrEmailPassword]" Username="[strEmailUser]">
+                  <ui:GetRobotCredential AssetName="[strEmailCreds]" CacheStrategy="None" DisplayName="get_orch_credential_email" FolderPath="{x:Null}" sap:VirtualizedContainerService.HintSize="418,202" sap2010:WorkflowViewState.IdRef="GetRobotCredential_2" Password="[sstrEmailPassword]" TimeoutMS="{x:Null}" Username="[strEmailUser]">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1115,12 +1129,12 @@
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
                         </ui:LogMessage>
-                        <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[strO365AppId]" CacheStrategy="None" DisplayName="get_asset_o365_app_id" sap:VirtualizedContainerService.HintSize="382,202" sap2010:WorkflowViewState.IdRef="GetRobotAsset_9">
+                        <ui:GetRobotAsset AssetName="[strO365AppId]" CacheStrategy="None" DisplayName="get_asset_o365_app_id" FolderPath="{x:Null}" sap:VirtualizedContainerService.HintSize="382,202" sap2010:WorkflowViewState.IdRef="GetRobotAsset_9" TimeoutMS="{x:Null}">
                           <ui:GetRobotAsset.Value>
                             <OutArgument x:TypeArguments="x:String">[strO365AppId]</OutArgument>
                           </ui:GetRobotAsset.Value>
                         </ui:GetRobotAsset>
-                        <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[strO365TenantId]" CacheStrategy="None" DisplayName="get_asset_o365_tenant_id" sap:VirtualizedContainerService.HintSize="382,193" sap2010:WorkflowViewState.IdRef="GetRobotAsset_10">
+                        <ui:GetRobotAsset AssetName="[strO365TenantId]" CacheStrategy="None" DisplayName="get_asset_o365_tenant_id" FolderPath="{x:Null}" sap:VirtualizedContainerService.HintSize="382,193" sap2010:WorkflowViewState.IdRef="GetRobotAsset_10" TimeoutMS="{x:Null}">
                           <ui:GetRobotAsset.Value>
                             <OutArgument x:TypeArguments="x:String">[strO365TenantId]</OutArgument>
                           </ui:GetRobotAsset.Value>
@@ -1141,7 +1155,7 @@
               </Sequence>
             </If.Then>
             <If.Else>
-              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="484,81" sap2010:WorkflowViewState.IdRef="Sequence_61">
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,25" sap2010:WorkflowViewState.IdRef="Sequence_61">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -1151,7 +1165,7 @@
               </Sequence>
             </If.Else>
           </If>
-          <ui:LogMessage DisplayName="log_send_email" sap:VirtualizedContainerService.HintSize="486,84" sap2010:WorkflowViewState.IdRef="LogMessage_13" Level="Info" Message="[String.Format(&quot;Sending email ({0}) ...&quot;, strEmailServerType)]">
+          <ui:LogMessage DisplayName="log_send_email" sap:VirtualizedContainerService.HintSize="518,57" sap2010:WorkflowViewState.IdRef="LogMessage_13" Level="Info" Message="[String.Format(&quot;Sending email ({0}) ...&quot;, strEmailServerType)]">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -1159,7 +1173,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:LogMessage>
-          <Switch x:TypeArguments="x:String" DisplayName="sw_email_server_type" Expression="[strEmailServerType]" sap:VirtualizedContainerService.HintSize="486,1747" sap2010:WorkflowViewState.IdRef="Switch`1_3">
+          <Switch x:TypeArguments="x:String" DisplayName="sw_email_server_type" Expression="[strEmailServerType]" sap:VirtualizedContainerService.HintSize="518,797" sap2010:WorkflowViewState.IdRef="Switch`1_3">
             <Switch.Default>
               <Throw DisplayName="throw_sys_exc_invalid_email_server" Exception="[New System.Exception(String.Format(&quot;Invalid email server type ({0}). It must be office365 or smtp&quot;, strEmailServerType))]" sap:VirtualizedContainerService.HintSize="334,90" sap2010:WorkflowViewState.IdRef="Throw_3" />
             </Switch.Default>
@@ -1169,7 +1183,7 @@
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:SendMail ContinueOnError="{x:Null}" Email="{x:Null}" From="{x:Null}" IgnoreCRL="{x:Null}" MailMessage="{x:Null}" Password="{x:Null}" Port="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" SecurePassword="{x:Null}" Server="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" x:Key="smtp" sap2010:Annotation.AnnotationText="SMTP server" AttachmentInputMode="FilePaths" AttachmentsCollection="[_arrAttachmentsFiles]" Bcc="[strBcc]" Body="[strEmailBody]" Cc="[strCc]" DisplayName="send_smtp_email_outlook" EnableSSL="True" sap:VirtualizedContainerService.HintSize="334,469" sap2010:WorkflowViewState.IdRef="SendMail_1" IsBodyHtml="True" Name="[_strSenderName]" SecureConnection="Auto" Subject="[_strSubject]" To="[strTo]" UseISConnection="True">
+            <ui:SendMail ResourceAttachmentList="{x:Null}" x:Key="smtp" sap2010:Annotation.AnnotationText="SMTP server" AttachmentInputMode="FilePaths" AttachmentsCollection="[_arrAttachmentsFiles]" Bcc="[strBcc]" Body="[strEmailBody]" Cc="[strCc]" ConnectionId="51efd349-0823-4125-a8ae-368ffd846f9b" ContinueOnError="{x:Null}" DisplayName="send_smtp_email_outlook" Email="{x:Null}" EnableSSL="True" From="{x:Null}" sap:VirtualizedContainerService.HintSize="334,338" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="{x:Null}" IsBodyHtml="True" MailMessage="{x:Null}" Name="[_strSenderName]" Password="{x:Null}" Port="{x:Null}" ReplyTo="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" SecureConnection="Auto" SecurePassword="{x:Null}" Server="{x:Null}" Subject="[_strSubject]" TimeoutMS="{x:Null}" To="[strTo]" UseISConnection="True" UseOAuth="{x:Null}">
               <ui:SendMail.AttachmentsBackup>
                 <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="FilePaths">
                   <usau:BackupSlot.BackupValues>
@@ -1208,7 +1222,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:SendMail>
-            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" x:Key="app-scope-office365" DisplayName="inv_office365_send_email.xaml" sap:VirtualizedContainerService.HintSize="334,145" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="wfs\_fmw\office365_send_email.xaml">
+            <ui:InvokeWorkflowFile x:Key="app-scope-office365" ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="inv_office365_send_email.xaml" sap:VirtualizedContainerService.HintSize="334,87" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" Level="{x:Null}" LogEntry="{x:Null}" LogExit="{x:Null}" Timeout="{x:Null}" UnSafe="False" WorkflowFileName="wfs\_fmw\office365_send_email.xaml">
               <ui:InvokeWorkflowFile.Arguments>
                 <InArgument x:TypeArguments="x:String" x:Key="_strEmailAddress">[strEmailUser]</InArgument>
                 <InArgument x:TypeArguments="x:String" x:Key="_strTenantId">[strO365TenantId]</InArgument>
@@ -1227,7 +1241,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:InvokeWorkflowFile>
-            <umam:SendMailConnections ArgumentAttachmentPaths="{x:Null}" AttachmentList="{x:Null}" AttachmentPaths="{x:Null}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" Mailbox="{x:Null}" MailboxBackup="{x:Reference __ReferenceID0}" ReplyTo="{x:Null}" TextBody="{x:Null}" x:Key="int-service-office365" AttachmentInputMode="Existing" Attachments="[_arrAttachmentsFiles.Select(Function(path) LocalResource.FromPath(path))]" AuthScopesInvalid="False" Bcc="[arrBcc]" Body="[strEmailBody]" Cc="[arrCc]" ConnectionId="a3c68e89-a331-4b80-bac8-ec860945ab8d" DisplayName="send_email_o365_int_service" sap:VirtualizedContainerService.HintSize="334,502" sap2010:WorkflowViewState.IdRef="SendMailConnections_1" Importance="Normal" InputType="HTML" SaveAsDraft="False" Subject="[_strSubject]" To="[arrTo]" UseConnectionService="True" UseSharedMailbox="False">
+            <umam:SendMailConnections ArgumentAttachmentPaths="{x:Null}" AttachmentList="{x:Null}" ConnectionAccountName="{x:Null}" MailboxBackup="{x:Reference __ReferenceID0}" x:Key="int-service-office365" AttachmentInputMode="Existing" AttachmentPaths="{x:Null}" Attachments="[_arrAttachmentsFiles.Select(Function(path) LocalResource.FromPath(path))]" AuthScopesInvalid="False" Bcc="[arrBcc]" Body="[strEmailBody]" Cc="[arrCc]" ConnectionId="1e988224-2519-4f2c-940d-17ac1717d364" ContinueOnError="{x:Null}" DisplayName="send_email_o365_int_service" sap:VirtualizedContainerService.HintSize="334,513" sap2010:WorkflowViewState.IdRef="SendMailConnections_1" Importance="Normal" InputType="HTML" Mailbox="{x:Null}" ReplyTo="{x:Null}" SaveAsDraft="False" SingleAttachment="{x:Null}" Subject="[_strSubject]" TextBody="{x:Null}" To="[arrTo]" UseConnectionService="True" UseSharedMailbox="False">
               <umam:SendMailConnections.AttachmentsBackup>
                 <usau1:BackupSlot x:TypeArguments="umame1:AttachmentInputMode" StoredValue="Existing">
                   <usau1:BackupSlot.BackupValues>
@@ -1267,7 +1281,7 @@
             </umam:SendMailConnections>
             <ui:Comment x:Key="int-service-gmail" DisplayName="comment_add_wf" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="Comment_1" Text="// Add wf located in &quot;SD Chile Developers - General\utils_uipath\wfs\Emails\gsuite_send_email.xaml&quot;. &#xA;Add the 7 arguments:&#xA;1. _dicConfig = _dicConfig&#xA;2. _arrBcc = arrBcc&#xA;3. _arrCc = arrCc&#xA;4. _ArrTo = arrTo&#xA;5. _strEmailBody = strEmailBody&#xA;6. _arrAttachmentsFiles = _arrAttachmentsFiles&#xA;7. _strSubject = _strSubject" />
           </Switch>
-          <ui:MultipleAssign DisplayName="assign_sent_email_true" sap:VirtualizedContainerService.HintSize="486,139" sap2010:WorkflowViewState.IdRef="MultipleAssign_16">
+          <ui:MultipleAssign DisplayName="assign_sent_email_true" sap:VirtualizedContainerService.HintSize="518,139" sap2010:WorkflowViewState.IdRef="MultipleAssign_16">
             <ui:MultipleAssign.AssignOperations>
               <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_44">
@@ -1288,20 +1302,20 @@
             </sap:WorkflowViewStateService.ViewState>
           </ui:MultipleAssign>
         </Sequence>
-        <Sequence DisplayName="execute_activity_timer" sap:VirtualizedContainerService.HintSize="490,2399" sap2010:WorkflowViewState.IdRef="Sequence_28">
+        <Sequence DisplayName="execute_activity_timer" sap:VirtualizedContainerService.HintSize="490,1356" sap2010:WorkflowViewState.IdRef="Sequence_28">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               <x:Boolean x:Key="IsPinned">False</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:ForEach x:TypeArguments="x:Int32" CurrentIndex="{x:Null}" DisplayName="fe_second_delay_1s" sap:VirtualizedContainerService.HintSize="416,435" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[Enumerable.Range(0, _intMaxTimeToSendEmail)]">
+          <ui:ForEach x:TypeArguments="x:Int32" CurrentIndex="{x:Null}" DisplayName="fe_second_delay_1s" sap:VirtualizedContainerService.HintSize="416,465" sap2010:WorkflowViewState.IdRef="ForEach`1_2" MaxIterations="{x:Null}" Values="[Enumerable.Range(0, _intMaxTimeToSendEmail)]">
             <ui:ForEach.Body>
               <ActivityAction x:TypeArguments="x:Int32">
                 <ActivityAction.Argument>
                   <DelegateInArgument x:TypeArguments="x:Int32" Name="second" />
                 </ActivityAction.Argument>
-                <If Condition="[not boolSentEmail]" DisplayName="if_not_send_email" sap:VirtualizedContainerService.HintSize="336,265" sap2010:WorkflowViewState.IdRef="If_16">
+                <If Condition="[not boolSentEmail]" DisplayName="if_not_send_email" sap:VirtualizedContainerService.HintSize="368,297" sap2010:WorkflowViewState.IdRef="If_16">
                   <If.Then>
                     <Delay DisplayName="delay_1s" Duration="00:00:01" sap:VirtualizedContainerService.HintSize="334,90" sap2010:WorkflowViewState.IdRef="Delay_4" />
                   </If.Then>
@@ -1312,7 +1326,7 @@
               </ActivityAction>
             </ui:ForEach.Body>
           </ui:ForEach>
-          <If Condition="[not boolSentEmail]" DisplayName="if_not_send_email_throw_exc" sap:VirtualizedContainerService.HintSize="416,75" sap2010:WorkflowViewState.IdRef="If_8">
+          <If Condition="[not boolSentEmail]" DisplayName="if_not_send_email_throw_exc" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="If_8">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">False</x:Boolean>

@@ -106,7 +106,7 @@
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="*** DESCRIPTION ***&#xA;-  A brief description of the function of this workflow. Please add specific details if there is any strange or special logic.&#xA;&#xA;*** META *** &#xA;Created on:    202X-0X-XX  ; sisua.developer&#xA;Modified on:  202X-0X-XX ; sisua.developer" DisplayName="p001_build_worktray" sap:VirtualizedContainerService.HintSize="1240,3680" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="*** DESCRIPTION ***&#xA;-  A brief description of the function of this workflow. Please add specific details if there is any strange or special logic.&#xA;&#xA;*** META *** &#xA;Created on:    202X-0X-XX  ; sisua.developer&#xA;Modified on:  202X-0X-XX ; sisua.developer" DisplayName="p001_build_worktray" sap:VirtualizedContainerService.HintSize="1224,3785" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="strWorktray" />
       <Variable x:TypeArguments="sd:DataTable" Name="dtaWorktray" />
@@ -124,7 +124,7 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <If Condition="[_dicConfig is Nothing]" DisplayName="if_test_wf_assign_args" sap:VirtualizedContainerService.HintSize="614.6666666666666,57.333333333333336" sap2010:WorkflowViewState.IdRef="If_2">
+    <If Condition="[_dicConfig is Nothing]" DisplayName="if_test_wf_assign_args" sap:VirtualizedContainerService.HintSize="615,57" sap2010:WorkflowViewState.IdRef="If_2">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -176,8 +176,8 @@
         </Sequence>
       </If.Then>
     </If>
-    <ui:GetCurrentJobInfo DisplayName="get_current_job_info" sap:VirtualizedContainerService.HintSize="614.6666666666666,57.333333333333336" sap2010:WorkflowViewState.IdRef="GetCurrentJobInfo_1" Result="[jobInfo]" />
-    <ui:LogMessage DisplayName="log_starting_wf" sap:VirtualizedContainerService.HintSize="614.6666666666666,57.333333333333336" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Info" Message="[String.Format(&quot;--- Starting: {0} ---&quot;, jobInfo.WorkflowName)]">
+    <ui:GetCurrentJobInfo DisplayName="get_current_job_info" sap:VirtualizedContainerService.HintSize="615,57" sap2010:WorkflowViewState.IdRef="GetCurrentJobInfo_1" Result="[jobInfo]" />
+    <ui:LogMessage DisplayName="log_starting_wf" sap:VirtualizedContainerService.HintSize="615,57" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Info" Message="[String.Format(&quot;--- Starting: {0} ---&quot;, jobInfo.WorkflowName)]">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -185,7 +185,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:LogMessage>
-    <ui:MultipleAssign DisplayName="assign_wf_parameters" sap:VirtualizedContainerService.HintSize="614.6666666666666,210" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+    <ui:MultipleAssign DisplayName="assign_wf_parameters" sap:VirtualizedContainerService.HintSize="615,210" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
       <ui:MultipleAssign.AssignOperations>
         <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_8">
@@ -215,15 +215,15 @@
         </scg:List>
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
-    <ui:CommentOut sap2010:Annotation.AnnotationText="Delete this invoke workflow if the process will not use it" DisplayName="comment_out_concact_process_mem" sap:VirtualizedContainerService.HintSize="614.6666666666666,414.6666666666667" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+    <ui:CommentOut sap2010:Annotation.AnnotationText="Delete this invoke workflow if the process will not use it" DisplayName="comment_out_concact_process_mem" sap:VirtualizedContainerService.HintSize="615,412" sap2010:WorkflowViewState.IdRef="CommentOut_1">
       <ui:CommentOut.Body>
-        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,272" sap2010:WorkflowViewState.IdRef="Sequence_6">
+        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,270" sap2010:WorkflowViewState.IdRef="Sequence_6">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Use this wf if the process needs to reprocess previous transactions saved in the process memory." DisplayName="inv_fmw_concat_process_memory.xaml" sap:VirtualizedContainerService.HintSize="382,212" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="wfs\_fmw\memory\fmw_concat_process_memory.xaml">
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Use this wf if the process needs to reprocess previous transactions saved in the process memory." DisplayName="inv_fmw_concat_process_memory.xaml" sap:VirtualizedContainerService.HintSize="382,210" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="wfs\_fmw\memory\fmw_concat_process_memory.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="_dicConfig">[_dicConfig]</InArgument>
               <OutArgument x:TypeArguments="sd:DataTable" x:Key="_dtaMemory">[dtaMemory]</OutArgument>
@@ -244,8 +244,8 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:CommentOut>
-    <ui:ReadRange WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[dtaInputFile]" DisplayName="read_input_file" sap:VirtualizedContainerService.HintSize="614.6666666666666,120" sap2010:WorkflowViewState.IdRef="ReadRange_2" Range="A1:H3889" SheetName="CONSOLIDADO" WorkbookPath="[strInputFile]" />
-    <ui:LogMessage DisplayName="log_rows_in_input_file" sap:VirtualizedContainerService.HintSize="614.6666666666666,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Rows in input file: &quot; + dtaInputFile.RowCount.ToString]">
+    <ui:ReadRange WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[dtaInputFile]" DisplayName="read_input_file" sap:VirtualizedContainerService.HintSize="615,120" sap2010:WorkflowViewState.IdRef="ReadRange_2" Range="A1:H4096" SheetName="CONSOLIDADO" WorkbookPath="[strInputFile]" />
+    <ui:LogMessage DisplayName="log_rows_in_input_file" sap:VirtualizedContainerService.HintSize="615,173" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Rows in input file: &quot; + dtaInputFile.RowCount.ToString]">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -253,20 +253,20 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:LogMessage>
-    <ui:ReadRange WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[dtaWorktray]" DisplayName="read_worktray_template" sap:VirtualizedContainerService.HintSize="614.6666666666666,120" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="base" WorkbookPath="[strWorktrayTemplate]">
+    <ui:ReadRange WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[dtaWorktray]" DisplayName="read_worktray_template" sap:VirtualizedContainerService.HintSize="615,120" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="base" WorkbookPath="[strWorktrayTemplate]">
       <ui:ReadRange.Range>
         <InArgument x:TypeArguments="x:String">
           <Literal x:TypeArguments="x:String" Value="" />
         </InArgument>
       </ui:ReadRange.Range>
     </ui:ReadRange>
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="[intRowIdx]" DataTable="[dtaInputFile]" DisplayName="fer_add_to_worktray" sap:VirtualizedContainerService.HintSize="614.6666666666666,2056" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="[intRowIdx]" DataTable="[dtaInputFile]" DisplayName="fer_add_to_worktray" sap:VirtualizedContainerService.HintSize="615,2174" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="row" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="fer_add_to_worktray" sap:VirtualizedContainerService.HintSize="580.6666666666666,1857.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <Sequence DisplayName="fer_add_to_worktray" sap:VirtualizedContainerService.HintSize="581,1978" sap2010:WorkflowViewState.IdRef="Sequence_4">
             <Sequence.Variables>
               <Variable x:TypeArguments="sd:DataRow" Name="drowWt" />
             </Sequence.Variables>
@@ -275,22 +275,22 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:MultipleAssign DisplayName="assign_row_info" sap:VirtualizedContainerService.HintSize="546.6666666666666,118" sap2010:WorkflowViewState.IdRef="MultipleAssign_6">
+            <ui:MultipleAssign DisplayName="assign_row_info" sap:VirtualizedContainerService.HintSize="547,117" sap2010:WorkflowViewState.IdRef="MultipleAssign_6">
               <ui:MultipleAssign.AssignOperations>
                 <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4" />
               </ui:MultipleAssign.AssignOperations>
             </ui:MultipleAssign>
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="546.6666666666666,175.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_14" Level="Info" Message="[intRowIdx]" />
-            <ui:Comment DisplayName="comment_fmw_instruction" sap:VirtualizedContainerService.HintSize="546.6666666666666,108.66666666666667" sap2010:WorkflowViewState.IdRef="Comment_2" Text="// Filter, clean and format input rows to add them to the worktray" />
-            <If Condition="[(String.IsNullOrWhiteSpace(If(row(&quot;Fecha&quot;), &quot;&quot;).ToString)) AndAlso&#xA;(String.IsNullOrWhiteSpace(If(row(&quot;Descripcion&quot;), &quot;&quot;).ToString))]" sap:VirtualizedContainerService.HintSize="546.6666666666666,1183.3333333333333" sap2010:WorkflowViewState.IdRef="If_3">
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="547,173" sap2010:WorkflowViewState.IdRef="LogMessage_14" Level="Info" Message="[intRowIdx]" />
+            <ui:Comment DisplayName="comment_fmw_instruction" sap:VirtualizedContainerService.HintSize="547,107" sap2010:WorkflowViewState.IdRef="Comment_2" Text="// Filter, clean and format input rows to add them to the worktray" />
+            <If Condition="[(String.IsNullOrWhiteSpace(If(row(&quot;Fecha&quot;), &quot;&quot;).ToString)) AndAlso&#xA;(String.IsNullOrWhiteSpace(If(row(&quot;Descripcion&quot;), &quot;&quot;).ToString))]" sap:VirtualizedContainerService.HintSize="547,1312" sap2010:WorkflowViewState.IdRef="If_3">
               <If.Then>
-                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="512.6666666666666,475.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="513,540" sap2010:WorkflowViewState.IdRef="Sequence_7">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:MultipleAssign DisplayName="assign_worktray_row" sap:VirtualizedContainerService.HintSize="478.6666666666667,415.3333333333333" sap2010:WorkflowViewState.IdRef="MultipleAssign_11">
+                  <ui:MultipleAssign DisplayName="assign_worktray_row" sap:VirtualizedContainerService.HintSize="479,480" sap2010:WorkflowViewState.IdRef="MultipleAssign_11">
                     <ui:MultipleAssign.AssignOperations>
                       <scg:List x:TypeArguments="ui:AssignOperation" Capacity="16">
                         <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_21">
@@ -370,7 +370,23 @@
                             <OutArgument x:TypeArguments="x:Object">[drowWt("match")]</OutArgument>
                           </ui:AssignOperation.To>
                           <ui:AssignOperation.Value>
-                            <InArgument x:TypeArguments="x:Object">["NO APLICA A FILA VACIA DE CARTOLA"]</InArgument>
+                            <InArgument x:TypeArguments="x:Object">["FALSE"]</InArgument>
+                          </ui:AssignOperation.Value>
+                        </ui:AssignOperation>
+                        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_37">
+                          <ui:AssignOperation.To>
+                            <OutArgument x:TypeArguments="x:Object">[drowWt("Descripcion")]</OutArgument>
+                          </ui:AssignOperation.To>
+                          <ui:AssignOperation.Value>
+                            <InArgument x:TypeArguments="x:Object">["NONE"]</InArgument>
+                          </ui:AssignOperation.Value>
+                        </ui:AssignOperation>
+                        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_40">
+                          <ui:AssignOperation.To>
+                            <OutArgument x:TypeArguments="x:Object">[drowWt("N_Doc")]</OutArgument>
+                          </ui:AssignOperation.To>
+                          <ui:AssignOperation.Value>
+                            <InArgument x:TypeArguments="x:Object">["NONE"]</InArgument>
                           </ui:AssignOperation.Value>
                         </ui:AssignOperation>
                       </scg:List>
@@ -379,13 +395,13 @@
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="512.6666666666666,536.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="513,602" sap2010:WorkflowViewState.IdRef="Sequence_8">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:MultipleAssign DisplayName="assign_worktray_row" sap:VirtualizedContainerService.HintSize="478.6666666666667,476.6666666666667" sap2010:WorkflowViewState.IdRef="MultipleAssign_10">
+                  <ui:MultipleAssign DisplayName="assign_worktray_row" sap:VirtualizedContainerService.HintSize="479,542" sap2010:WorkflowViewState.IdRef="MultipleAssign_10">
                     <ui:MultipleAssign.AssignOperations>
                       <scg:List x:TypeArguments="ui:AssignOperation" Capacity="16">
                         <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_13">
@@ -465,7 +481,7 @@
                             <OutArgument x:TypeArguments="x:Object">[drowWt("rellenado_libro_diario")]</OutArgument>
                           </ui:AssignOperation.To>
                           <ui:AssignOperation.Value>
-                            <InArgument x:TypeArguments="x:Object">["PENDNG"]</InArgument>
+                            <InArgument x:TypeArguments="x:Object">["PENDING"]</InArgument>
                           </ui:AssignOperation.Value>
                         </ui:AssignOperation>
                         <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_30">
@@ -484,13 +500,29 @@
                             <InArgument x:TypeArguments="x:Object">["TRUE"]</InArgument>
                           </ui:AssignOperation.Value>
                         </ui:AssignOperation>
+                        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_38">
+                          <ui:AssignOperation.To>
+                            <OutArgument x:TypeArguments="x:Object">[drowWt("Descripcion")]</OutArgument>
+                          </ui:AssignOperation.To>
+                          <ui:AssignOperation.Value>
+                            <InArgument x:TypeArguments="x:Object">[row("Descripcion").ToString]</InArgument>
+                          </ui:AssignOperation.Value>
+                        </ui:AssignOperation>
+                        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_39">
+                          <ui:AssignOperation.To>
+                            <OutArgument x:TypeArguments="x:Object">[drowWt("N_Doc")]</OutArgument>
+                          </ui:AssignOperation.To>
+                          <ui:AssignOperation.Value>
+                            <InArgument x:TypeArguments="x:Object">[row("N_Doc").ToString]</InArgument>
+                          </ui:AssignOperation.Value>
+                        </ui:AssignOperation>
                       </scg:List>
                     </ui:MultipleAssign.AssignOperations>
                   </ui:MultipleAssign>
                 </Sequence>
               </If.Else>
             </If>
-            <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[drowWt.ItemArray]" DataTable="[dtaWorktray]" DisplayName="add_data_row_to_worktray" sap:VirtualizedContainerService.HintSize="546.6666666666666,212" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+            <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[drowWt.ItemArray]" DataTable="[dtaWorktray]" DisplayName="add_data_row_to_worktray" sap:VirtualizedContainerService.HintSize="547,209" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
           </Sequence>
         </ActivityAction>
       </ui:ForEachRow.Body>

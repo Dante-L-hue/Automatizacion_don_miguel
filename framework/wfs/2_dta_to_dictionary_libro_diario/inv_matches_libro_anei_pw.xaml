@@ -109,7 +109,7 @@
       <AssemblyReference>System.Private.Xml</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="*** DESCRIPTION ***&#xA;-  Description of the function of this workflow. Add specific details and business logic if it exists.&#xA;&#xA;*** META ***&#xA;Created on:    202X-0X-XX  ; sisua.developer&#xA;Modified on:  202X-0X-XX ; sisua.developer" DisplayName="process_row_template" sap:VirtualizedContainerService.HintSize="1566,2420" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="*** DESCRIPTION ***&#xA;-  Description of the function of this workflow. Add specific details and business logic if it exists.&#xA;&#xA;*** META ***&#xA;Created on:    202X-0X-XX  ; sisua.developer&#xA;Modified on:  202X-0X-XX ; sisua.developer" DisplayName="process_row_template" sap:VirtualizedContainerService.HintSize="1446,2538.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="ui:CurrentJobInfo" Name="jobInfo" />
     </Sequence.Variables>
@@ -229,10 +229,10 @@
         <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4" />
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="546.6666666666666,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Trace" Message="[&quot;Existe ach?&quot;]" />
-    <If Condition="[_dictLibroDiario.ContainsKey(_strKey) AndAlso _dictLibroDiario(_strKey).Count &gt; 0]" sap:VirtualizedContainerService.HintSize="546.6666666666666,1596" sap2010:WorkflowViewState.IdRef="If_2">
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="546.6666666666666,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Info" Message="[&quot;Existe mach?: &quot; + _strKey]" />
+    <If Condition="[_dictLibroDiario.ContainsKey(_strKey) AndAlso _dictLibroDiario(_strKey).Count &gt; 0]" sap:VirtualizedContainerService.HintSize="546.6666666666666,1714.6666666666667" sap2010:WorkflowViewState.IdRef="If_2">
       <If.Then>
-        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="512.6666666666666,676" sap2010:WorkflowViewState.IdRef="Sequence_4">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="512.6666666666666,794.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_4">
           <Sequence.Variables>
             <Variable x:TypeArguments="sd:DataRow" Name="rowLibroDiario" />
           </Sequence.Variables>
@@ -242,6 +242,7 @@
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
           <ui:LogMessage DisplayName="&quot;Log Message" sap:VirtualizedContainerService.HintSize="478.6666666666667,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_11" Level="Info" Message="[&quot;HAY MATCH!&quot;]" />
+          <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="478.6666666666667,118.66666666666667" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[_dictLibroDiario(_strKey).Count.ToString]" />
           <ui:MultipleAssign sap2010:Annotation.AnnotationText="Only for row information/data (not worktray state)" DisplayName="assign_row_outcome" sap:VirtualizedContainerService.HintSize="478.6666666666667,272" sap2010:WorkflowViewState.IdRef="MultipleAssign_16">
             <ui:MultipleAssign.AssignOperations>
               <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
@@ -263,10 +264,10 @@
                 </ui:AssignOperation>
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_19">
                   <ui:AssignOperation.To>
-                    <OutArgument x:TypeArguments="x:Object">[_drowWt("fila match de anei en libro diario")]</OutArgument>
+                    <OutArgument x:TypeArguments="x:Object">[_drowWt("fila match de libro diario en anei")]</OutArgument>
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
-                    <InArgument x:TypeArguments="x:Object">[_drowWt("FILA")]</InArgument>
+                    <InArgument x:TypeArguments="x:Object">[rowLibroDiario("FILA")]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_20">
@@ -324,7 +325,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:MultipleAssign>
-          <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&#xD;&#xA;    _drowWt(&quot;n_cuenta&quot;).ToString.Trim,&#xD;&#xA;    CType(intMonto, Object),&#xD;&#xA;    _drowWt(&quot;fila_anei&quot;).ToString.Trim,&#xD;&#xA;    _drowWt(&quot;fecha&quot;).ToString.Trim&#xD;&#xA;}]" DataTable="[_dtaNotMatches]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="478.6666666666667,223.33333333333334" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+          <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&#xA;    _drowWt(&quot;n_cuenta&quot;).ToString.Trim,&#xA;    CType(intMonto, Object),&#xA;    _drowWt(&quot;Fila&quot;).ToString.Trim,&#xA;    _drowWt(&quot;fecha&quot;).ToString.Trim&#xA;}]" DataTable="[_dtaNotMatches]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="478.6666666666667,223.33333333333334" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
           <Assign sap:VirtualizedContainerService.HintSize="478.6666666666667,108" sap2010:WorkflowViewState.IdRef="Assign_1">
             <Assign.To>
               <OutArgument x:TypeArguments="x:Object">[_drowWt("match")]</OutArgument>

@@ -119,12 +119,13 @@
       <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
       <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
       <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.Extensions.DependencyModel</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="*** DESCRIPTION ***&#xA;-  Description of the function of this workflow. Add specific details and business logic if it exists.&#xA;&#xA;*** META ***&#xA;Created on:    202X-0X-XX  ; sisua.developer&#xA;Modified on:  202X-0X-XX ; sisua.developer" DisplayName="process_row_template" sap:VirtualizedContainerService.HintSize="1566,2338" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="*** DESCRIPTION ***&#xA;-  Description of the function of this workflow. Add specific details and business logic if it exists.&#xA;&#xA;*** META ***&#xA;Created on:    202X-0X-XX  ; sisua.developer&#xA;Modified on:  202X-0X-XX ; sisua.developer" DisplayName="process_row_template" sap:VirtualizedContainerService.HintSize="1446,2268" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="ui:CurrentJobInfo" Name="jobInfo" />
-      <Variable x:TypeArguments="x:String" Name="intFileNumber" />
+      <Variable x:TypeArguments="x:String" Name="strFileNumber" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -132,7 +133,7 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <If Condition="[_dicConfig is Nothing]" DisplayName="if_test_wf_assign_args" sap:VirtualizedContainerService.HintSize="575.3333333333334,57.333333333333336" sap2010:WorkflowViewState.IdRef="If_1">
+    <If Condition="[_dicConfig is Nothing]" DisplayName="if_test_wf_assign_args" sap:VirtualizedContainerService.HintSize="575,57" sap2010:WorkflowViewState.IdRef="If_1">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -171,12 +172,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:InvokeWorkflowFile>
-          <ui:ReadRange WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[dtaWorktray]" DisplayName="read_worktray" sap:VirtualizedContainerService.HintSize="479,57" sap2010:WorkflowViewState.IdRef="ReadRange_2" SheetName="base" WorkbookPath="[_dicConfig(&quot;WORKTRAY_FILE&quot;).ToString]">
-            <ui:ReadRange.Range>
-              <InArgument x:TypeArguments="x:String">
-                <Literal x:TypeArguments="x:String" Value="" />
-              </InArgument>
-            </ui:ReadRange.Range>
+          <ui:ReadRange WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[dtaWorktray]" DisplayName="read_worktray" sap:VirtualizedContainerService.HintSize="479,57" sap2010:WorkflowViewState.IdRef="ReadRange_2" Range="[Nothing]" SheetName="base" WorkbookPath="[_dicConfig(&quot;WORKTRAY_FILE&quot;).ToString]">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -223,8 +219,8 @@
         </Sequence>
       </If.Else>
     </If>
-    <ui:GetCurrentJobInfo DisplayName="get_current_job_info" sap:VirtualizedContainerService.HintSize="575.3333333333334,57.333333333333336" sap2010:WorkflowViewState.IdRef="GetCurrentJobInfo_1" Result="[jobInfo]" />
-    <ui:LogMessage DisplayName="log_starting_wf" sap:VirtualizedContainerService.HintSize="575.3333333333334,57.333333333333336" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[String.Format(&quot;--- Starting: {0} ---&quot;, jobInfo.WorkflowName)]">
+    <ui:GetCurrentJobInfo DisplayName="get_current_job_info" sap:VirtualizedContainerService.HintSize="575,57" sap2010:WorkflowViewState.IdRef="GetCurrentJobInfo_1" Result="[jobInfo]" />
+    <ui:LogMessage DisplayName="log_starting_wf" sap:VirtualizedContainerService.HintSize="575,57" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[String.Format(&quot;--- Starting: {0} ---&quot;, jobInfo.WorkflowName)]">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -232,66 +228,64 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:LogMessage>
-    <ui:MultipleAssign DisplayName="assign_wf_config_parameters" sap:VirtualizedContainerService.HintSize="575.3333333333334,118.66666666666667" sap2010:WorkflowViewState.IdRef="MultipleAssign_13">
+    <ui:MultipleAssign DisplayName="assign_wf_config_parameters" sap:VirtualizedContainerService.HintSize="575,117" sap2010:WorkflowViewState.IdRef="MultipleAssign_13">
       <ui:MultipleAssign.AssignOperations>
         <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4" />
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
-    <ui:MultipleAssign DisplayName="assign_row_parameters" sap:VirtualizedContainerService.HintSize="575.3333333333334,118.66666666666667" sap2010:WorkflowViewState.IdRef="MultipleAssign_14">
+    <ui:MultipleAssign DisplayName="assign_row_parameters" sap:VirtualizedContainerService.HintSize="575,117" sap2010:WorkflowViewState.IdRef="MultipleAssign_14">
       <ui:MultipleAssign.AssignOperations>
         <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4" />
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
-    <ui:Comment DisplayName="comment_below_this_message" sap:VirtualizedContainerService.HintSize="575.3333333333334,88.66666666666667" sap2010:WorkflowViewState.IdRef="Comment_1" Text="// Code below this message" />
-    <Assign sap:VirtualizedContainerService.HintSize="575.3333333333334,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <ui:Comment DisplayName="comment_below_this_message" sap:VirtualizedContainerService.HintSize="575,88" sap2010:WorkflowViewState.IdRef="Comment_1" Text="// Code below this message" />
+    <Assign sap:VirtualizedContainerService.HintSize="575,113" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
-        <OutArgument x:TypeArguments="x:String">[intFileNumber]</OutArgument>
+        <OutArgument x:TypeArguments="x:String">[strFileNumber]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">[Integer.Parse(_drowWt("fila match de libro diario en anei").ToString.Trim).ToString]</InArgument>
+        <InArgument x:TypeArguments="x:String">[(Integer.Parse(_drowWt("fila match de libro diario en anei").ToString.Trim) + 1).ToString]</InArgument>
       </Assign.Value>
     </Assign>
-    <ueab:ExcelApplicationCard Password="{x:Null}" ReadFormatting="{x:Null}" SensitivityLabel="{x:Null}" DisplayName="Use Excel File" sap:VirtualizedContainerService.HintSize="575.3333333333334,1573.3333333333333" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_1" ResizeWindow="None" SensitivityOperation="None" WorkbookPath="[_strPathLibroDiario]">
+    <ueab:ExcelApplicationCard Password="{x:Null}" ReadFormatting="{x:Null}" SensitivityLabel="{x:Null}" DisplayName="Use Excel File" sap:VirtualizedContainerService.HintSize="575,1519" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_1" ResizeWindow="None" SensitivityOperation="None" WorkbookPath="[_strPathLibroDiario]">
       <ueab:ExcelApplicationCard.Body>
         <ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="ue:IWorkbookQuickHandle" Name="Excel" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="541.3333333333334,1260.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="541,1218" sap2010:WorkflowViewState.IdRef="Sequence_4">
             <Sequence.Variables>
-              <Variable x:TypeArguments="x:String" Name="strDebe" />
-              <Variable x:TypeArguments="x:String" Name="strHaber" />
+              <Variable x:TypeArguments="x:Double" Name="strDebe" />
+              <Variable x:TypeArguments="x:Double" Name="strHaber" />
+              <Variable x:TypeArguments="x:Object" Name="objDebe" />
+              <Variable x:TypeArguments="x:Object" Name="objHaber" />
             </Sequence.Variables>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ueab:WriteCellX Cell="[Excel.Sheet(&quot;LIBRO DIARIO 2025&quot;).Cell(&quot;J&quot; + intFileNumber)]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="507.3333333333333,196.66666666666666" sap2010:WorkflowViewState.IdRef="WriteCellX_1" Value="[_drowWt(&quot;fila match de anei en libro diario&quot;)]" />
-            <ueab:ReadCellValueX Cell="[Excel.Sheet(&quot;LIBRO DIARIO 2025&quot;).Cell(&quot;H&quot; + intFileNumber)]" DisplayName="Read Cell Value" GetFormattedText="False" sap:VirtualizedContainerService.HintSize="507.3333333333333,196.66666666666666" sap2010:WorkflowViewState.IdRef="ReadCellValueX_1">
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="507,173" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;Fila libro: &quot; + strFileNumber]" />
+            <ueab:WriteCellX Cell="[Excel.Sheet(&quot;LIBRO DIARIO 2025&quot;).Cell(&quot;J&quot; + strFileNumber)]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="507,191" sap2010:WorkflowViewState.IdRef="WriteCellX_1" Value="[_drowWt(&quot;fila match de anei en libro diario&quot;)]" />
+            <ueab:ReadCellValueX Cell="[Excel.Sheet(&quot;LIBRO DIARIO 2025&quot;).Cell(&quot;H&quot; + strFileNumber)]" DisplayName="Read Cell Value" GetFormattedText="False" sap:VirtualizedContainerService.HintSize="507,191" sap2010:WorkflowViewState.IdRef="ReadCellValueX_1">
               <ueab:ReadCellValueX.SaveTo>
-                <OutArgument x:TypeArguments="x:String">[strDebe]</OutArgument>
+                <OutArgument x:TypeArguments="x:Object">[objDebe]</OutArgument>
               </ueab:ReadCellValueX.SaveTo>
             </ueab:ReadCellValueX>
-            <ueab:ReadCellValueX Cell="[Excel.Sheet(&quot;LIBRO DIARIO 2025&quot;).Cell(&quot;J&quot; + intFileNumber)]" DisplayName="Read Cell Value" GetFormattedText="False" sap:VirtualizedContainerService.HintSize="507.3333333333333,196.66666666666666" sap2010:WorkflowViewState.IdRef="ReadCellValueX_2">
-              <ueab:ReadCellValueX.SaveTo>
-                <OutArgument x:TypeArguments="x:String">[strHaber]</OutArgument>
-              </ueab:ReadCellValueX.SaveTo>
-            </ueab:ReadCellValueX>
-            <If Condition="[Not String.IsNullOrWhiteSpace(strDebe)]" sap:VirtualizedContainerService.HintSize="507.3333333333333,610.6666666666666" sap2010:WorkflowViewState.IdRef="If_2">
+            <If Condition="[objDebe IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(objDebe.ToString)]" sap:VirtualizedContainerService.HintSize="507,603" sap2010:WorkflowViewState.IdRef="If_2">
               <If.Then>
-                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="473.3333333333333,224" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="473,221" sap2010:WorkflowViewState.IdRef="Sequence_5">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ueab:FormatRangeX DisplayName="Format Cells" sap:VirtualizedContainerService.HintSize="439.3333333333333,164" sap2010:WorkflowViewState.IdRef="FormatRangeX_1" Range="[Excel.Sheet(&quot;LIBRO DIARIO 2025&quot;).Range(&quot;H&quot; &amp; intFileNumber)]">
+                  <ueab:FormatRangeX DisplayName="Format Cells" sap:VirtualizedContainerService.HintSize="439,161" sap2010:WorkflowViewState.IdRef="FormatRangeX_1" Range="[Excel.Sheet(&quot;LIBRO DIARIO 2025&quot;).Range(&quot;H&quot; &amp; strFileNumber)]">
                     <ueab:FormatRangeX.Alignment>
                       <ui:AlignmentOptions HorizontalAlignment="xlHAlignGeneral" VerticalAlignment="xlVAlignBottom" WrapText="False" />
                     </ueab:FormatRangeX.Alignment>
                     <ueab:FormatRangeX.Font>
-                      <ui:FontOptions Color="CornflowerBlue" FillColor="Transparent" FontFamilyName="Calibri" Size="11" Style="Regular" UnderlineStyle="None" />
+                      <ui:FontOptions Color="Black" FillColor="Orange" FontFamilyName="Calibri" Size="11" Style="Regular" UnderlineStyle="None" />
                     </ueab:FormatRangeX.Font>
                     <ueab:FormatRangeX.Format>
                       <ueab:GeneralFormat />
@@ -300,18 +294,18 @@
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="473.3333333333333,224" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="473,221" sap2010:WorkflowViewState.IdRef="Sequence_6">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ueab:FormatRangeX DisplayName="Format Cells" sap:VirtualizedContainerService.HintSize="439.3333333333333,164" sap2010:WorkflowViewState.IdRef="FormatRangeX_2" Range="[Excel.Sheet(&quot;LIBRO DIARIO 2025&quot;).Range(&quot;J&quot; &amp; intFileNumber)]">
+                  <ueab:FormatRangeX DisplayName="Format Cells" sap:VirtualizedContainerService.HintSize="439,161" sap2010:WorkflowViewState.IdRef="FormatRangeX_2" Range="[Excel.Sheet(&quot;LIBRO DIARIO 2025&quot;).Range(&quot;I&quot; &amp; strFileNumber)]">
                     <ueab:FormatRangeX.Alignment>
                       <ui:AlignmentOptions HorizontalAlignment="xlHAlignGeneral" VerticalAlignment="xlVAlignBottom" WrapText="False" />
                     </ueab:FormatRangeX.Alignment>
                     <ueab:FormatRangeX.Font>
-                      <ui:FontOptions Color="CornflowerBlue" FillColor="Transparent" FontFamilyName="Calibri" Size="11" Style="Regular" UnderlineStyle="None" />
+                      <ui:FontOptions Color="Black" FillColor="Orange" FontFamilyName="Calibri" Size="11" Style="Regular" UnderlineStyle="None" />
                     </ueab:FormatRangeX.Font>
                     <ueab:FormatRangeX.Format>
                       <ueab:GeneralFormat />
@@ -324,7 +318,7 @@
         </ActivityAction>
       </ueab:ExcelApplicationCard.Body>
     </ueab:ExcelApplicationCard>
-    <ui:LogMessage DisplayName="log_wf_finished" sap:VirtualizedContainerService.HintSize="575.3333333333334,48" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[String.Format(&quot;--- Finished: {0} ---&quot;, jobInfo.WorkflowName)]">
+    <ui:LogMessage DisplayName="log_wf_finished" sap:VirtualizedContainerService.HintSize="575,48" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[String.Format(&quot;--- Finished: {0} ---&quot;, jobInfo.WorkflowName)]">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
